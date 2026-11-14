@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "polimath-labs",
+  "description": "Agent plugins from Polimath Labs",
+  "owner": {
+    "name": "Polimath Labs",
+    "url": "https://github.com/polimath-labs"
+  },
+  "plugins": [
+    {
+      "name": "hive",
+      "description": "A setup that uses a coordinator agent that talks with you and delegates to worker and reviewer agents",
+      "source": "./plugins/hive"
+    }
+  ]
+}
