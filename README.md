@@ -6,41 +6,16 @@ Sessions start plain with the system prompt. **Hive mode is opt-in.** In Hive mo
 
 ## Install
 
-```
-npx github:0xherve/hive install
-```
-
-`bunx`, `pnpm dlx` and `yarn dlx` work too. It needs Node 22.22+, Node 24.15+ or Bun.
-
-It asks which tools to set up: Claude Code, Pi and opencode. Tools found on your PATH are checked. To skip the prompt, pass `--claude`, `--pi` or `--opencode`.
-
-For each tool you pick, it does two things:
-
-- It installs the Hive plugin.
-- It writes [SYSTEM.md](https://github.com/0xherve/hive/blob/main/SYSTEM.md) to the tool's system prompt file.
-
-| Tool | System prompt file |
-| :- | :- |
-| Claude Code | `~/.claude/CLAUDE.md` |
-| Pi | `~/.pi/agent/SYSTEM.md` |
-| opencode | `~/.config/opencode/AGENTS.md` |
-
-It stops if any of those files exist. Pass `--force` to overwrite them.
-
-To update, run `npx github:0xherve/hive update`. It updates the plugins and **overwrites the system prompt files**. It takes the same tool flags.
-
-### Manual install
-
-Use this if you don't want the CLI to touch your system prompt.
+Install the plugin in each tool you use. The plugin adds the agents and skills. Then download the system prompt.
 
 **Claude Code**
 
 ```
-/plugin marketplace add 0xherve/hive
-/plugin install hive@0xherve
+claude plugin marketplace add 0xherve/hive
+claude plugin install hive@0xherve
 ```
 
-Then run `/reload-plugins`.
+Inside a session, run `/plugin marketplace add 0xherve/hive` and `/plugin install hive@0xherve`, then `/reload-plugins`.
 
 **Pi**
 
@@ -53,6 +28,26 @@ pi install git:github.com/0xherve/hive
 ```
 opencode plugin add github:0xherve/hive
 ```
+
+### System prompt
+
+Download [SYSTEM.md](https://github.com/0xherve/hive/blob/main/SYSTEM.md) to the tool's system prompt file. **This overwrites the file if it exists.** Back up yours first.
+
+| Tool | Command |
+| :- | :- |
+| Claude Code | `curl -fsSL --create-dirs https://raw.githubusercontent.com/0xherve/hive/main/SYSTEM.md -o ~/.claude/CLAUDE.md` |
+| Pi | `curl -fsSL --create-dirs https://raw.githubusercontent.com/0xherve/hive/main/SYSTEM.md -o ~/.pi/agent/SYSTEM.md` |
+| opencode | `curl -fsSL --create-dirs https://raw.githubusercontent.com/0xherve/hive/main/SYSTEM.md -o ~/.config/opencode/AGENTS.md` |
+
+### Update
+
+| Tool | Command |
+| :- | :- |
+| Claude Code | `claude plugin marketplace update 0xherve`, then `claude plugin update hive@0xherve` |
+| Pi | `pi update git:github.com/0xherve/hive` |
+| opencode | `opencode plugin update` |
+
+Run the `curl` command again to update the system prompt. Restart the tool to apply a Claude Code update.
 
 ## Turn on Hive mode
 
