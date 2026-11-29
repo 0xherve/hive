@@ -1,0 +1,38 @@
+{
+  "name": "hive",
+  "version": "0.1.0",
+  "description": "Our opinionated approach to working with AI agents",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Polimath Labs",
+    "url": "https://github.com/polimath-labs"
+  },
+  "homepage": "https://github.com/polimath-labs/hive",
+  "repository": "https://github.com/polimath-labs/hive",
+  "keywords": ["pi-package", "agents", "subagents", "skills", "workflow"],
+  "pi": {
+    "skills": ["./skills"],
+    "extensions": [
+      "./pi/extensions/ask-user-question.ts",
+      "./pi/extensions/hive.ts",
+      "./pi/extensions/subagents/index.ts",
+      "./pi/extensions/web.ts"
+    ]
+  },
+  "scripts": {
+    "check": "biome check --write ."
+  },
+  "exports": {
+    "./server": "./.opencode-plugin/index.js"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  }
+}

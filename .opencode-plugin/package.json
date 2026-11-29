@@ -1,0 +1,12 @@
+{
+  "name": "hive",
+  "version": "0.1.0",
+  "description": "Our opinionated approach to working with AI agents",
+  "author": {
+    "name": "Polimath Labs",
+    "url": "https://github.com/polimath-labs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js"
+}
