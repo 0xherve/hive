@@ -1,18 +1,29 @@
 {
-  "name": "hive",
+  "name": "@0xherve/hive",
   "version": "0.1.0",
-  "description": "Our opinionated approach to working with AI agents",
+  "description": "An opinionated approach to working with AI agents",
   "type": "module",
+  "bin": {
+    "hive": "./bin/hive.js"
+  },
   "license": "MIT",
   "author": {
-    "name": "Polimath Labs",
-    "url": "https://github.com/polimath-labs"
+    "name": "0xherve",
+    "url": "https://github.com/0xherve"
   },
-  "homepage": "https://github.com/polimath-labs/hive",
-  "repository": "https://github.com/polimath-labs/hive",
-  "keywords": ["pi-package", "agents", "subagents", "skills", "workflow"],
+  "homepage": "https://github.com/0xherve/hive",
+  "repository": "https://github.com/0xherve/hive",
+  "keywords": [
+    "pi-package",
+    "agents",
+    "subagents",
+    "skills",
+    "workflow"
+  ],
   "pi": {
-    "skills": ["./skills"],
+    "skills": [
+      "./skills"
+    ],
     "extensions": [
       "./pi/extensions/ask-user-question.ts",
       "./pi/extensions/hive.ts",
@@ -26,13 +37,36 @@
   "exports": {
     "./server": "./.opencode-plugin/index.js"
   },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "which": "^7.0.0",
+    "yaml": "^2.9.1"
+  },
   "devDependencies": {
     "@biomejs/biome": "2.6.9"
   },
   "peerDependencies": {
+    "@opencode/plugin": "*",
     "@earendil-works/pi-ai": "*",
     "@earendil-works/pi-coding-agent": "*",
     "@earendil-works/pi-tui": "*",
     "typebox": "*"
+  },
+  "peerDependenciesMeta": {
+    "@opencode/plugin": {
+      "optional": true
+    },
+    "@earendil-works/pi-ai": {
+      "optional": true
+    },
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    },
+    "@earendil-works/pi-tui": {
+      "optional": true
+    },
+    "typebox": {
+      "optional": true
+    }
   }
 }

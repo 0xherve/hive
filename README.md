@@ -1,27 +1,95 @@
 # Hive
 
-Hive is a coordinator-and-subagents setup for coding agents. You talk to a coordinator. It plans the work with you and waits for your "go on". Then it hands edits to a worker and checks to a reviewer. Skills come with it. It runs in Claude Code, Pi and opencode.
+Hive is a system prompt, a coordinator with subagents, and a set of skills. It works in Claude Code, Pi and opencode.
 
-Sessions start plain. Hive mode is something you switch on:
+Sessions start plain with the system prompt. **Hive mode is opt-in.** In Hive mode you talk to a coordinator. It plans the work with you and waits for your "go on". Then it hands edits to a worker and checks to a reviewer.
 
-| Tool | Turn Hive on |
+## Install
+
+```
+npx github:0xherve/hive install
+```
+
+`bunx`, `pnpm dlx` and `yarn dlx` work too. It needs Node 22.22+, Node 24.15+ or Bun.
+
+It asks which tools to set up: Claude Code, Pi and opencode. Tools found on your PATH are checked. To skip the prompt, pass `--claude`, `--pi` or `--opencode`.
+
+For each tool you pick, it does two things:
+
+- It installs the Hive plugin.
+- It writes [SYSTEM.md](https://github.com/0xherve/hive/blob/main/SYSTEM.md) to the tool's system prompt file.
+
+| Tool | System prompt file |
+| :- | :- |
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Pi | `~/.pi/agent/SYSTEM.md` |
+| opencode | `~/.config/opencode/AGENTS.md` |
+
+It stops if any of those files exist. Pass `--force` to overwrite them.
+
+To update, run `npx github:0xherve/hive update`. It updates the plugins and **overwrites the system prompt files**. It takes the same tool flags.
+
+### Manual install
+
+Use this if you don't want the CLI to touch your system prompt.
+
+**Claude Code**
+
+```
+/plugin marketplace add 0xherve/hive
+/plugin install hive@0xherve
+```
+
+Then run `/reload-plugins`.
+
+**Pi**
+
+```
+pi install git:github.com/0xherve/hive
+```
+
+**opencode** (untested)
+
+```
+opencode plugin add github:0xherve/hive
+```
+
+## Turn on Hive mode
+
+| Tool | Command |
 | :- | :- |
 | Claude Code | `claude --agent hive:coordinator` |
 | Pi | `pi --hive`, or `/hive` inside a session to toggle |
 | opencode | Pick the `coordinator` agent |
 
-## Install
+## Agents
 
-**Claude Code**
+| Agent | What it does |
+| :- | :- |
+| `coordinator` | Plans with you and waits for your "go on" before any change. Delegates the work and tells you what each subagent found. |
+| `worker` | Does one task inside the files its brief names. Runs the project's checks and reports with evidence. |
+| `reviewer` | Reviews a change and reports ranked findings with `path:line`. Never edits. |
+| `explore` | Read-only search and data mining. Reports paths and counts. |
 
-```
-/plugin marketplace add polimath-labs/hive
-/plugin install hive@polimath-labs
-```
+## Skills
 
-Then run `/reload-plugins`.
+| Skill | What it does |
+| :- | :- |
+| [`writing`](skills/writing/SKILL.md) | Rules for text people read, and the AI writing patterns to avoid. |
+| [`bro`](skills/bro/SKILL.md) | Restates the last message in plain words. You invoke it. |
+| [`interview`](skills/interview/SKILL.md) | Asks about decisions in rounds through the question tool, then summarizes for you to confirm. |
+| [`design`](skills/design/SKILL.md) | Default visual taste for UI, pages and HTML reports. The project's own design system wins. |
+| [`code-taste`](skills/code-taste/SKILL.md) | Rules for writing and reviewing code. The worker and reviewer load it. |
+| [`correct`](skills/correct/SKILL.md) | Finds mistakes agents repeat and makes each one fail a type, lint or test. You invoke it. |
 
-**Recommended settings**
+## Pi notes
+
+- Subagents need Linux with a user systemd instance.
+- Running subagents show in a widget. `/tasks` inspects them and stops running ones.
+- `AskUserQuestion` is Pi's question tool. The coordinator and the `interview` skill use it.
+- The `web` tool reads pages and searches. Search needs the `JINA_API_KEY` environment variable. Subagents can use `web`.
+
+## Recommended Claude settings
 
 Optional settings for `~/.claude/settings.json`:
 
@@ -35,64 +103,14 @@ Optional settings for `~/.claude/settings.json`:
 - `attribution: false` keeps AI attribution out of commits and PRs.
 - `Agent(fork)` deny makes the coordinator spawn fresh subagents instead of forks.
 
-**Pi**
-
-```
-pi install git:github.com/polimath-labs/hive
-```
-
-**opencode** (untested)
-
-```
-opencode plugin add github:polimath-labs/hive
-```
-
-## Agents
-
-| Agent | What it does |
-| :- | :- |
-| `coordinator` | Plans with you, recaps before any change, delegates, and reports what each subagent did. |
-| `worker` | Does one task inside the files its brief names. Runs your checks and reports with evidence. |
-| `reviewer` | Reads a change and reports ranked findings with `path:line`. Never edits. |
-| `explore` | Read-only search and data mining. Reports paths and counts. |
-
-## Skills
-
-| Skill | What it does |
-| :- | :- |
-| `writing` | Rules for any text people read. Also re-explains the last message in plain words. |
-| `bro` | Restates the last message in plain words. |
-| `interview` | Questions you in rounds, only on decisions that change the work, then summarizes for you to confirm. |
-| `design` | Default visual taste for UI, pages and HTML reports. |
-| `code-taste` | Code taste: less code, reuse first, minimal scope. |
-| `correct` | Finds the mistakes agents keep repeating and adds a type, lint or test that fails on each. |
-
-## Git
-
-Agents never commit, push or stage. You do, and the coordinator gives you the commit message.
-
-## Pi extras
-
-- Subagents need Linux with a user systemd instance.
-- Running subagents show in a widget below the editor. `/tasks` inspects them and stops running ones.
-- `AskUserQuestion`: Pi's question tool, used by the coordinator and the `interview` skill.
-- Subagents get the `web` tool too.
-
-## Web search
-
-Pi ships a `web` tool (search and read) backed by Jina. Reading works without a key. Search needs `JINA_API_KEY` (env var).
-
-Claude Code and opencode use their built-in web tools.
-
 ## Credits
 
 - `bro`, `correct` and `writing` are adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT License.
 - `interview` is adapted from [grill-me](https://github.com/mattpocock/skills) by Matt Pocock, under the MIT License.
-- `code-taste` reuses ideas from the same repo; the text is rewritten.
-- The opencode adapter is adapted from [multi-harness-plugin-template](https://github.com/DanielHou315/multi-harness-plugin-template).
+- `code-taste` reuses ideas from the same repo. The text is rewritten.
 
 See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## License
 
-MIT
+[MIT](LICENSE)

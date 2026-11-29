@@ -25,14 +25,21 @@ export default function hive(pi: ExtensionAPI): void {
   });
 
   pi.on("session_start", (_event, ctx) => {
-    const saved = ctx.sessionManager.getEntries().filter(entry => entry.type === "custom" && (entry.customType === on || entry.customType === off)).at(-1);
+    const saved = ctx.sessionManager
+      .getEntries()
+      .filter(
+        (entry) => entry.type === "custom" && (entry.customType === on || entry.customType === off),
+      )
+      .at(-1);
     enabled = saved?.type === "custom" && saved.customType === on;
     ctx.ui.setStatus("hive", enabled ? "Hive mode" : undefined);
     if (pi.getFlag("hive") === true && !enabled) setEnabled(ctx, true);
   });
 
-  pi.on("before_agent_start", event => {
-    const coordinator: string | undefined = readAgents(join(hiveRoot, "agents")).find(agent => agent.name === "coordinator")?.prompt;
+  pi.on("before_agent_start", (event) => {
+    const coordinator: string | undefined = readAgents(join(hiveRoot, "agents")).find(
+      (agent) => agent.name === "coordinator",
+    )?.prompt;
     if (!enabled || coordinator === undefined) return undefined;
     return { systemPrompt: `${event.systemPrompt}\n\n${coordinator}` };
   });

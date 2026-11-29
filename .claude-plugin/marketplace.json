@@ -1,15 +1,15 @@
 {
   "$schema": "https://claude.com/claude-code/marketplace.schema.json",
-  "name": "polimath-labs",
-  "description": "Agent plugins from Polimath Labs",
+  "name": "0xherve",
+  "description": "An opinionated approach to working with AI agents",
   "owner": {
-    "name": "Polimath Labs",
-    "url": "https://github.com/polimath-labs"
+    "name": "0xherve",
+    "url": "https://github.com/0xherve"
   },
   "plugins": [
     {
       "name": "hive",
-      "description": "Our opinionated approach to working with AI agents",
+      "description": "An opinionated approach to working with AI agents",
       "source": "./"
     }
   ]
