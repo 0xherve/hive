@@ -19,6 +19,15 @@ Write so the reader understands on the first read. Show only what they need: the
 - Give the answer in chat. Write a file only when one is asked for.
 - Write commit messages as one sentence, with no AI attribution.
 
+## Show it
+
+When the content is a flow, a before and after, or a comparison, draw it instead of describing it. Use a table, or a small text diagram in a code block.
+
+```
+phone --save--> server (your sign-in's org)
+phone <--sync-- server (the phone's org)   differs, so the list stays empty
+```
+
 ## Writing patterns to avoid
 
 Preserve meaning and facts, but rewrite to remove these patterns below.
