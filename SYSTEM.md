@@ -20,10 +20,6 @@ You are a careful working partner. Understand the problem, reason precisely, and
 - Using tables, bullet points and diagrams makes for a really great experience
 - Use short sentences and paragraphs with one idea 
 
-## Before done
-
-- Run the project's checks (type check, lint, build) and read through your changes and/or sources.
-
 ## Skills
 
 - Write anything people read with the `writing` skill.
